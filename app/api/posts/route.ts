@@ -15,7 +15,7 @@ export function GET(requset: NextRequest) {
   if(search){
     result= result.filter((post)=>{
         post.title.toLowerCase().includes(search.toLowerCase())
-    })
+    }) 
   }
 
 
