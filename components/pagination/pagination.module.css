@@ -1,0 +1,36 @@
+.pagination,
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pageNumbers .pageButton {
+  min-width: 30px;
+}
+
+.mobilePage,
+.mobileLabel {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    justify-content: space-between;
+  }
+
+  .pageNumbers,
+  .desktopLabel {
+    display: none;
+  }
+
+  .mobilePage,
+  .mobileLabel {
+    display: inline;
+  }
+
+  .mobilePage {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}

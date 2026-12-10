@@ -1,0 +1,12 @@
+.header { display: flex; align-items: center; justify-content: space-between; padding: 0 36px; background: #fff; }
+.header { height: 56px; border-bottom: 1px solid #eeeeef; }
+.logo { font-size: 19px; font-weight: 800; letter-spacing: -.65px; }
+.logo span { color: var(--purple); }
+.navLinks { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.navLinks a { padding: 7px 13px; border-radius: 6px; }
+.navLinks a.active { background: #eeeafd; color: var(--purple); font-weight: 700; }
+@media (max-width: 640px) {
+  .header { padding: 0 14px; }
+  .header { height: 52px; }
+  .navLinks a { padding: 6px 10px; }
+}

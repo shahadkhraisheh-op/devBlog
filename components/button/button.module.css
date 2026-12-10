@@ -1,0 +1,26 @@
+.button {
+  padding: 7px 11px;
+  border: 1px solid #e4e4e9;
+  border-radius: 7px;
+  background: white;
+  color: #343740;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.button.primary {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+}
+.button:disabled {
+  color: #b2b2b9;
+  background: #fafafa;
+}
+.button:not(:disabled):hover {
+  filter: brightness(0.96);
+}
+.secondary {
+  background: white;
+  color: #343740;
+}

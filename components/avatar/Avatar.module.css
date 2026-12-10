@@ -1,0 +1,54 @@
+.avatar {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.author1 {
+  background: #5545e8;
+}
+
+.author2 {
+  background: #09a7df;
+}
+
+.author3 {
+  background: #f6a000;
+}
+
+.author4 {
+  background: #0bb789;
+}
+
+.avatarLarge {
+  width: 39px;
+  height: 39px;
+  font-size: 13px;
+}
+
+.avatar.detailAvatar {
+  width: 27px;
+  height: 27px;
+  font-size: 10px;
+}
+
+.avatar.teamAvatar {
+  width: 39px;
+  height: 39px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .avatar.teamAvatar {
+    width: 27px;
+    height: 27px;
+    font-size: 10px;
+  }
+}

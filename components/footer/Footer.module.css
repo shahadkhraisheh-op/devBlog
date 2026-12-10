@@ -1,0 +1,8 @@
+.footer { display: flex; align-items: center; justify-content: space-between; padding: 0 36px; background: #fff; }
+.footer { min-height: 50px; border-top: 1px solid #eeeeef; font-size: 12px; color: var(--muted); }
+.footer nav { display: flex; gap: 18px; color: #333740; }
+@media (max-width: 640px) {
+  .footer { padding: 0 14px; }
+  .footer { min-height: 42px; font-size: 11px; }
+  .footer nav { gap: 12px; }
+}

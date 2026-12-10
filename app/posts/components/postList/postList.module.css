@@ -1,0 +1,48 @@
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.listingBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 17px;
+  gap: 12px;
+}
+
+.listingBottom p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.emptyState {
+  padding: 30px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .postsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .postsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .listingBottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 12px;
+  }
+}
