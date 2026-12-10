@@ -1,0 +1,33 @@
+.aboutBanner {
+  background: linear-gradient(
+    105deg,
+    #4c43e6,
+    #902ce4
+  );
+  color: white;
+  padding: 28px 36px 32px;
+}
+
+.aboutBanner h1 {
+  font-size: 35px;
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+}
+
+.aboutBanner p {
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .aboutBanner {
+    padding: 20px 14px 30px;
+  }
+
+  .aboutBanner h1 {
+    font-size: 26px;
+  }
+
+  .aboutBanner p {
+    font-size: 13px;
+  }
+}
