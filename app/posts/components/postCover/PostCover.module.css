@@ -1,0 +1,25 @@
+.postCover {
+  position: relative;
+  height: 86px;
+  width: 100%;
+  overflow: hidden;
+}
+.postCover img {
+  object-fit: cover;
+}
+.detailCover {
+  height: 180px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+@media (max-width: 640px) {
+  .postCover {
+    height: auto;
+    aspect-ratio: 2.85;
+  }
+  .detailCover {
+    aspect-ratio: 2.25;
+    height: auto;
+    margin-bottom: 14px;
+  }
+}
