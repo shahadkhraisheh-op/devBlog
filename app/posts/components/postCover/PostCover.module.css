@@ -1,25 +1,40 @@
 .postCover {
   position: relative;
-  height: 86px;
   width: 100%;
+  height: 150px;
   overflow: hidden;
+  background-color: #e5e7eb;
 }
-.postCover img {
+
+.image {
   object-fit: cover;
 }
+
 .detailCover {
-  height: 180px;
+  height: 300px;
   border-radius: 12px;
   margin-bottom: 18px;
 }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .postCover {
+    height: 140px;
+  }
+
+  .detailCover {
+    height: 260px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 640px) {
   .postCover {
-    height: auto;
-    aspect-ratio: 2.85;
+    height: 130px;
   }
+
   .detailCover {
-    aspect-ratio: 2.25;
-    height: auto;
+    height: 200px;
     margin-bottom: 14px;
   }
 }
