@@ -1,20 +1,38 @@
 "use client";
+
 import styles from "./postList.module.css";
+import { useCallback } from "react";
 import { useSearchParams } from "next/navigation";
-import { useApi } from "@/lib/use-api";
-import { getPostsData } from "@/service/postSrevice";
-import { filterPosts, paginate, updateQuery } from "@/lib/post-utils";
-import Filters from "@/components/filtter/Filtter";
+import { useApi } from "@/app/lib/use-api";
+import { getPostsData } from "@/app/service/postSrevice";
+import { updateQuery } from "@/app/lib/post-utils";
+import Filters from "@/app/components/filtter/Filtter";
 import PostCard from "../postCard/PostCards";
-import Pagination from "@/components/pagination/pagination";
+import Pagination from "@/app/components/pagination/pagination";
 
 export default function PostsList() {
   const searchParams = useSearchParams();
-  const { data, loading, error } = useApi(getPostsData);
   const q = searchParams.get("q") ?? "";
   const category = searchParams.get("category") ?? "";
   const author = searchParams.get("author") ?? "";
-  const requestedPage = Number(searchParams.get("page") ?? "1");
+  const page = Number(searchParams.get("page") ?? "1");
+  const requestedPage = Number.isSafeInteger(page) && page > 0 ? page : 1;
+  const loadPosts = useCallback(
+    (signal: AbortSignal) =>
+      getPostsData(
+        {
+          search: q,
+          category: category,
+          author: author,
+          page: requestedPage,
+          pageSize: 6,
+        },
+        signal,
+      ),
+    [q, category, author, requestedPage],
+  );
+
+  const { data, loading, error } = useApi(loadPosts);
   function changeQuery(name: string, value: string) {
     const url = updateQuery(window.location.search, name, value);
 
@@ -25,16 +43,17 @@ export default function PostsList() {
     }
   }
 
-  if (loading) {
+  if (!data) {
+    if (error) {
+      return <p role="alert">{error}</p>;
+    }
+
     return <p role="status">Loading posts...</p>;
   }
 
-  if (error || !data) {
-    return <p role="alert">{error || "Unable to load posts."}</p>;
-  }
-
-  const filtered = filterPosts(data.posts, q, category, author);
-  const result = paginate(filtered, requestedPage);
+  const totalPages = Math.max(1, Math.ceil(data.total / data.pageSize));
+  const from = data.total === 0 ? 0 : (data.page - 1) * data.pageSize + 1;
+  const to = Math.min(data.page * data.pageSize, data.total);
 
   return (
     <>
@@ -48,13 +67,17 @@ export default function PostsList() {
         onClear={() => window.history.pushState(null, "", "/posts")}
       />
 
-      {result.total === 0 ? (
+      {loading ? (
+        <p role="status">Loading posts...</p>
+      ) : error ? (
+        <p role="alert">{error}</p>
+      ) : data.total === 0 ? (
         <p className={styles.emptyState} role="status">
           No posts found. Try another search or clear the filters.
         </p>
       ) : (
         <div className={styles.postsGrid}>
-          {result.items.map((post) => {
+          {data.posts.map((post) => {
             const postAuthor = data.authors.find(
               (author) => author.id === post.authorId,
             );
@@ -66,28 +89,30 @@ export default function PostsList() {
         </div>
       )}
 
-      <div className={styles.listingBottom}>
-        <p aria-live="polite">
-          {result.total === 0
-            ? "Showing 0 posts"
-            : `Showing ${result.from}–${result.to} of ${result.total} posts`}
-        </p>
+      {!loading && !error && (
+        <div className={styles.listingBottom}>
+          <p aria-live="polite">
+            {data.total === 0
+              ? "Showing 0 posts"
+              : `Showing ${from}–${to} of ${data.total} posts`}
+          </p>
 
-        <Pagination
-          currentPage={result.currentPage}
-          totalPages={result.totalPages}
-          onPageChange={(page) => {
-            if (page !== result.currentPage) {
-              changeQuery("page", String(page));
+          <Pagination
+            currentPage={data.page}
+            totalPages={totalPages}
+            onPageChange={(page) => {
+              if (page !== data.page) {
+                changeQuery("page", String(page));
 
-              window.scrollTo({
-                top: 0,
-                behavior: "auto",
-              });
-            }
-          }}
-        />
-      </div>
+                window.scrollTo({
+                  top: 0,
+                  behavior: "auto",
+                });
+              }
+            }}
+          />
+        </div>
+      )}
     </>
   );
 }

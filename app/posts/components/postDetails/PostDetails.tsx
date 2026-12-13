@@ -2,11 +2,11 @@
 import styles from "./PostDetails.module.css";
 import Link from "next/link";
 import { useCallback } from "react";
-import { useApi } from "@/lib/use-api";
-import { getPostData } from "@/service/postSrevice";
-import { formatDate } from "@/lib/post-utils";
-import Avatar from "@/components/avatar/Avatar";
-import avatarStyles from "../../../../components/avatar/Avatar.module.css";
+import { useApi } from "@/app/lib/use-api";
+import { getPostData } from "@/app/service/postSrevice";
+import { formatDate } from "@/app/lib/post-utils";
+import Avatar from "@/app/components/avatar/Avatar";
+import avatarStyles from "@/app/components/avatar/Avatar.module.css";
 import PostCover from "../postCover/PostCover";
 export default function PostDetails({ id }: { id: string }) {
   const loadPost = useCallback(

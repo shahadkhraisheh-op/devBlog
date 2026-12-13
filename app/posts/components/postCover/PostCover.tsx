@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Post } from "@/lib/mock-data";
+import type { Post } from "@/app/lib/mock-data";
 import styles from "./PostCover.module.css";
 
 interface PostCoverProps {
@@ -8,10 +8,30 @@ interface PostCoverProps {
 }
 
 export default function PostCover({ post, detail = false }: PostCoverProps) {
+  const defaultImage = `https://picsum.photos/seed/devblog-${post.id}/800/450`;
+
+  let imageUrl = defaultImage;
+
+  if (post.coverImage) {
+    try {
+      const url = new URL(post.coverImage);
+
+      if (
+        url.protocol === "https:" &&
+        url.hostname === "picsum.photos" &&
+        url.port === ""
+      ) {
+        imageUrl = url.href;
+      }
+    } catch {
+      imageUrl = defaultImage;
+    }
+  }
+
   return (
     <div className={`${styles.postCover} ${detail ? styles.detailCover : ""}`}>
       <Image
-        src={post.coverImage}
+        src={imageUrl}
         alt={post.title}
         fill
         sizes={

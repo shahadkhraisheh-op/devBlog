@@ -1,6 +1,6 @@
 import styles from "./Filtter.module.css";
 import { useEffect, useState } from "react";
-import type { Author, Category } from "@/lib/types";
+import type { Author, Category } from "@/app/lib/types";
 
 interface Props {
   q: string;

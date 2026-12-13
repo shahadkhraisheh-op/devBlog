@@ -1,24 +1,20 @@
 "use client";
 
 import { useState, type ComponentType } from "react";
-import { useApi } from "@/lib/use-api";
-import { getAbout } from "@/service/aboutService";
-import Avatar from "@/components/avatar/Avatar";
-import Button from "@/components/button/Button";
+import { useApi } from "@/app/lib/use-api";
+import { getAbout } from "@/app/service/aboutService";
+import Avatar from "@/app/components/avatar/Avatar";
+import Button from "@/app/components/button/Button";
 import type { MoreDetailsProps } from "@/app/about/component/moreDetails/MoreDetails";
-import avatarStyles from "../../../../components/avatar/Avatar.module.css";
+import avatarStyles from "@/app/components/avatar/Avatar.module.css";
 import styles from "./aboutContent.module.css";
 
 export default function AboutContent() {
   const { data, loading, error } = useApi(getAbout);
-
   const [open, setOpen] = useState(false);
-
   const [Details, setDetails] =
     useState<ComponentType<MoreDetailsProps> | null>(null);
-
   const [loadingDetails, setLoadingDetails] = useState(false);
-
   const [detailsError, setDetailsError] = useState(false);
 
   async function showDetails() {

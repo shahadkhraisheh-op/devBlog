@@ -1,4 +1,4 @@
-import type { Author } from "@/lib/mock-data";
+import type { Author } from "@/app/lib/mock-data";
 import styles from "./Avatar.module.css";
 
 interface AvatarProps {

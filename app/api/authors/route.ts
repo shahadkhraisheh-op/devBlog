@@ -1,7 +1,6 @@
-import { authors } from "@/lib/mock-data";
+import { authors } from "@/app/lib/mock-data";
 import { NextResponse } from "next/server";
 
-export  function GET(){
-    return NextResponse.json(authors);
-    
+export function GET() {
+  return NextResponse.json(authors);
 }

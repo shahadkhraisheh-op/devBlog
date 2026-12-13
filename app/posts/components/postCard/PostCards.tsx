@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { Post, Author } from "@/lib/mock-data";
+import type { Post, Author } from "@/app/lib/mock-data";
 import styles from "./postCard.module.css";
 import PostCover from "../postCover/PostCover";
-import Avatar from "@/components/avatar/Avatar";
-import { formatDate } from "@/lib/post-utils";
+import Avatar from "@/app/components/avatar/Avatar";
+import { formatDate } from "@/app/lib/post-utils";
 
 interface PostCardProps {
   post: Post;

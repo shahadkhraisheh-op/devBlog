@@ -1,0 +1,175 @@
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 20px 50px;
+}
+
+.container h1 {
+  font-size: 30px;
+  margin: 15px 0 8px;
+  color: #1d232b;
+}
+
+.backLink {
+  color: var(--purple, #5044e8);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.description {
+  color: #697181;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #ffffff;
+  border: 1px solid #e6e6e8;
+  border-radius: 12px;
+  padding: 26px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d232b;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e1e1e5;
+  border-radius: 7px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  color: #1d232b;
+  box-sizing: border-box;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #5044e8;
+  box-shadow: 0 0 0 3px #5044e815;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #9ca3af;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 160px;
+  line-height: 1.6;
+}
+
+.field small {
+  color: #697181;
+  font-size: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #e6e6e8;
+  padding-top: 20px;
+}
+
+.submitButton,
+.cancelButton {
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.submitButton {
+  background: #5044e8;
+  color: white;
+  border: 1px solid #5044e8;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #4338ca;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cancelButton {
+  background: white;
+  color: #697181;
+  border: 1px solid #e1e1e5;
+  text-decoration: none;
+}
+
+.cancelButton:hover {
+  background: #f5f5f3;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 13px;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .container {
+    padding: 20px 14px 35px;
+  }
+
+  .container h1 {
+    font-size: 24px;
+  }
+
+  .form {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .submitButton,
+  .cancelButton {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

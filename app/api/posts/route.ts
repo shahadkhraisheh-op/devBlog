@@ -1,5 +1,5 @@
 import { NextResponse, NextRequest } from "next/server";
-import { posts } from "@/lib/mock-data";
+import { posts } from "@/app/lib/mock-data";
 
 export function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;

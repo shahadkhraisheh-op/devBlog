@@ -5,6 +5,9 @@ export interface PostsData {
   posts: Post[];
   authors: Author[];
   categories: Category[];
+  total: number;
+  page: number;
+  pageSize: number;
 }
 export interface PostData {
   post: Post;

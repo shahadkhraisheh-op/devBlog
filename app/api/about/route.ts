@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { posts, authors, categories } from "@/lib/mock-data";
+import { posts, authors, categories } from "@/app/lib/mock-data";
 
 export function GET() {
   return NextResponse.json({

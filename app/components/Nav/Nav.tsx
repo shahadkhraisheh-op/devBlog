@@ -5,9 +5,12 @@ import { usePathname } from "next/navigation";
 
 export default function Nav() {
   const path = usePathname();
+  const createActive = path === "/posts/create";
   const postsActive =
-    path === "/" || path === "/posts" || path.startsWith("/posts/");
+    !createActive &&
+    (path === "/" || path === "/posts" || path.startsWith("/posts/"));
   const aboutActive = path === "/about";
+
   return (
     <header className={styles.header}>
       <Link href="/posts" className={styles.logo}>
@@ -27,6 +30,12 @@ export default function Nav() {
           aria-current={aboutActive ? "page" : undefined}
         >
           About
+        </Link>
+        <Link
+          href="/posts/create"
+          className={createActive ? styles.active : ""}
+        >
+          Create Post
         </Link>
       </nav>
     </header>
