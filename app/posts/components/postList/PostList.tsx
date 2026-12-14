@@ -9,6 +9,10 @@ import { updateQuery } from "@/app/lib/post-utils";
 import Filters from "@/app/components/filtter/Filtter";
 import PostCard from "../postCard/PostCards";
 import Pagination from "@/app/components/pagination/pagination";
+import Loading from "@/app/components/loading/Loading";
+import ErrorMessage from "@/app/components/errorMassege/ErrorMessage";
+import NotFound from "@/app/components/notFound/NotFound";
+import EmptyState from "@/app/components/emptyState/EmptyState";
 
 export default function PostsList() {
   const searchParams = useSearchParams();
@@ -42,13 +46,20 @@ export default function PostsList() {
       window.history.pushState(null, "", url);
     }
   }
-
+ function clearFilters() {
+   window.history.pushState(null, "", "/posts");
+ }
   if (!data) {
     if (error) {
-      return <p role="alert">{error}</p>;
+      return (
+        <ErrorMessage
+          message={error}
+          onRetry={() => window.location.reload()}
+        />
+      );
     }
 
-    return <p role="status">Loading posts...</p>;
+    return <Loading message="Loading posts"/>;
   }
 
   const totalPages = Math.max(1, Math.ceil(data.total / data.pageSize));
@@ -66,15 +77,19 @@ export default function PostsList() {
         onChange={changeQuery}
         onClear={() => window.history.pushState(null, "", "/posts")}
       />
-
-      {loading ? (
-        <p role="status">Loading posts...</p>
+       {loading ? (
+        <Loading message="Loading posts..." />
       ) : error ? (
-        <p role="alert">{error}</p>
+        <ErrorMessage
+          message={error}
+          onRetry={() => window.location.reload()}
+        />
       ) : data.total === 0 ? (
-        <p className={styles.emptyState} role="status">
-          No posts found. Try another search or clear the filters.
-        </p>
+        <EmptyState
+          title="No posts found"
+          message="Try another search or clear the filters."
+          onClear={clearFilters}
+        />
       ) : (
         <div className={styles.postsGrid}>
           {data.posts.map((post) => {
@@ -84,7 +99,13 @@ export default function PostsList() {
 
             if (!postAuthor) return null;
 
-            return <PostCard key={post.id} post={post} author={postAuthor} />;
+            return (
+              <PostCard
+                key={post.id}
+                post={post}
+                author={postAuthor}
+              />
+            );
           })}
         </div>
       )}

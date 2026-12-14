@@ -9,6 +9,9 @@ import { getAuthors } from "@/app/service/authorService";
 import { getCategories } from "@/app/service/categories";
 import type { Category } from "@/app/lib/mock-data";
 import styles from "./CreatePostForms.module.css";
+import Loading from "@/app/components/loading/Loading";
+import { ErrorBoundaryHandler } from "next/dist/client/components/error-boundary";
+import ErrorMessage from "@/app/components/errorMassege/ErrorMessage";
 
 export default function CreatePostForm() {
   const router = useRouter();
@@ -74,14 +77,13 @@ export default function CreatePostForm() {
   }
 
   if (authorsLoading || categoriesLoading) {
-    return <p role="status">Loading form...</p>;
+    return <Loading message="Loading Form"/> ;
   }
 
   if (authorsError || categoriesError || !authors || !categories) {
-    return (
-      <p role="alert">
-        {authorsError || categoriesError || "Unable to load form."}
-      </p>
+    return ( 
+        <ErrorMessage message={authorsError || categoriesError || "Unable to load form."}/>
+     
     );
   }
 
@@ -181,9 +183,8 @@ export default function CreatePostForm() {
         </div>
 
         {error && (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
+            <ErrorMessage message={error}/>
+         
         )}
 
         <div className={styles.actions}>
