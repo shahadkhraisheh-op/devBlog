@@ -90,7 +90,6 @@ export async function getPostData(
   signal?: AbortSignal,
 ): Promise<PostData> {
   const post = await getPostById(Number(id), signal);
-
   const author = await getAuthorById(post.authorId, signal);
 
   return { post, author };

@@ -8,27 +8,31 @@ import { formatDate } from "@/app/lib/post-utils";
 import Avatar from "@/app/components/avatar/Avatar";
 import avatarStyles from "@/app/components/avatar/Avatar.module.css";
 import PostCover from "../postCover/PostCover";
+import Loading from "@/app/components/loading/Loading";
+import NotFound from "@/app/components/notFound/NotFound";
+import ErrorMessage from "@/app/components/errorMassege/ErrorMessage";
 export default function PostDetails({ id }: { id: string }) {
   const loadPost = useCallback(
     (signal: AbortSignal) => getPostData(id, signal),
     [id],
   );
   const { data, loading, error, status } = useApi(loadPost);
+
+  if (loading) {
+    return <Loading message="Loading post..." />;
+  }
+  if(status===404){
+    return <NotFound title="Post Not Found" message="This post does not exist"/>
+  }
+  if(error || !data){
+    return <ErrorMessage message="Unable to load post."/>
+  }
   return (
     <article className={styles.detailContainer}>
       <Link href="/posts" className={styles.backLink}>
         ← Back to posts
       </Link>
-      {loading ? (
-        <p role="status">Loading post...</p>
-      ) : status === 404 ? (
-        <div className={styles.notFound}>
-          <h1>Post not found</h1>
-          <p>This post does not exist.</p>
-        </div>
-      ) : error || !data ? (
-        <p role="alert">{error ?? "Unable to load post."}</p>
-      ) : (
+      
         <>
           <PostCover key={data.post.id} post={data.post} detail />
           <span className={styles.category}>{data.post.category}</span>
@@ -48,7 +52,7 @@ export default function PostDetails({ id }: { id: string }) {
           </div>
           <p className={styles.postBody}>{data.post.body}</p>
         </>
-      )}
+      
     </article>
   );
 }

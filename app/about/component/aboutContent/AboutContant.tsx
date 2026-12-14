@@ -8,6 +8,8 @@ import Button from "@/app/components/button/Button";
 import type { MoreDetailsProps } from "@/app/about/component/moreDetails/MoreDetails";
 import avatarStyles from "@/app/components/avatar/Avatar.module.css";
 import styles from "./aboutContent.module.css";
+import Loading from "@/app/components/loading/Loading";
+import ErrorMessage from "@/app/components/errorMassege/ErrorMessage";
 
 export default function AboutContent() {
   const { data, loading, error } = useApi(getAbout);
@@ -38,22 +40,23 @@ export default function AboutContent() {
     }
   }
 
+  if(loading){
+    return <Loading message="Loading about information..." />;
+
+  }
+  if(error || !data){
+    return <ErrorMessage message={error || "Unable to load team."} />;
+  }
   return (
     <section className={styles.aboutCard}>
-      {loading ? (
-        <p role="status">Loading team...</p>
-      ) : error || !data ? (
-        <p role="alert" className={styles.error}>
-          {error || "Unable to load team."}
-        </p>
-      ) : (
+     
         <>
-          <p>{data.description}</p>
+          <p>{data!.description}</p>
 
           <h2>The team</h2>
 
           <div className={styles.teamGrid}>
-            {data.authors.map((author) => (
+            {data!.authors.map((author) => (
               <div className={styles.teamMember} key={author.id}>
                 <Avatar
                   author={author}
@@ -67,7 +70,7 @@ export default function AboutContent() {
           </div>
 
           {open && Details && (
-            <Details stats={data.stats} reviewNote={data.reviewNote} />
+            <Details stats={data!.stats} reviewNote={data!.reviewNote} />
           )}
 
           <div className={styles.aboutActions}>
@@ -99,7 +102,7 @@ export default function AboutContent() {
             </p>
           )}
         </>
-      )}
+  
     </section>
   );
 }
