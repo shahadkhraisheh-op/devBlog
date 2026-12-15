@@ -10,6 +10,7 @@ export default function Nav() {
     !createActive &&
     (path === "/" || path === "/posts" || path.startsWith("/posts/"));
   const aboutActive = path === "/about";
+  const authorsActive= path =="/authors";
 
   return (
     <header className={styles.header}>
@@ -36,6 +37,10 @@ export default function Nav() {
           className={createActive ? styles.active : ""}
         >
           Create Post
+        </Link>
+        <Link href="/authors" 
+        className={authorsActive ? styles.active : ""}>
+          Authors
         </Link>
       </nav>
     </header>

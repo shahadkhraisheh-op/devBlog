@@ -67,8 +67,8 @@ export default function AboutContent() {
               large
               className={avatarStyles.teamAvatar}
             />
-
             <span>{author.name}</span>
+            <span>Post Count:{author.postCount}</span>
           </div>
         ))}
       </div>

@@ -2,6 +2,7 @@ export interface Author {
   id: number;
   name: string;
   role: string;
+  postCount:number 
 }
 
 export type Category = string;
