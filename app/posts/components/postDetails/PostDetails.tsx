@@ -16,43 +16,49 @@ export default function PostDetails({ id }: { id: string }) {
     (signal: AbortSignal) => getPostData(id, signal),
     [id],
   );
-  const { data, loading, error, status } = useApi(loadPost);
+  const { data, loading, error, status, retry } = useApi(loadPost);
 
   if (loading) {
     return <Loading message="Loading post..." />;
   }
-  if(status===404){
-    return <NotFound title="Post Not Found" message="This post does not exist"/>
+  if (status === 404) {
+    return (
+      <NotFound
+        title="Post not found"
+        message="This post does not exist."
+      />
+    );
   }
-  if(error || !data){
-    return <ErrorMessage message="Unable to load post."/>
+  if (error || !data) {
+    return (
+      <ErrorMessage
+        message={error ?? "Unable to load post."}
+        onRetry={retry}
+      />
+    );
   }
   return (
     <article className={styles.detailContainer}>
       <Link href="/posts" className={styles.backLink}>
         ← Back to posts
       </Link>
-      
-        <>
-          <PostCover key={data.post.id} post={data.post} detail />
-          <span className={styles.category}>{data.post.category}</span>
-          <h1>{data.post.title}</h1>
-          <div className={`${styles.postMeta} ${styles.detailMeta}`}>
-            <Avatar
-              author={data.author}
-              large
-              className={avatarStyles.detailAvatar}
-            />
-            <span>
-              by {data.author.name} ·{" "}
-              <time dateTime={data.post.createdAt}>
-                {formatDate(data.post.createdAt)}
-              </time>
-            </span>
-          </div>
-          <p className={styles.postBody}>{data.post.body}</p>
-        </>
-      
+      <PostCover key={data.post.id} post={data.post} detail />
+      <span className={styles.category}>{data.post.category}</span>
+      <h1>{data.post.title}</h1>
+      <div className={`${styles.postMeta} ${styles.detailMeta}`}>
+        <Avatar
+          author={data.author}
+          large
+          className={avatarStyles.detailAvatar}
+        />
+        <span>
+          by {data.author.name} ·{" "}
+          <time dateTime={data.post.createdAt}>
+            {formatDate(data.post.createdAt)}
+          </time>
+        </span>
+      </div>
+      <p className={styles.postBody}>{data.post.body}</p>
     </article>
   );
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Post, Author } from "@/app/lib/mock-data";
+import type { Post, Author } from "@/app/lib/types";
 import styles from "./postCard.module.css";
 import PostCover from "../postCover/PostCover";
 import Avatar from "@/app/components/avatar/Avatar";

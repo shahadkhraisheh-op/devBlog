@@ -1,5 +1,20 @@
-import type { Author, Category, Post } from "./mock-data";
-export type { Author, Category, Post };
+export interface Author {
+  id: number;
+  name: string;
+  role: string;
+}
+
+export type Category = string;
+
+export interface Post {
+  id: number;
+  title: string;
+  body: string;
+  category: Category;
+  coverImage: string | null;
+  authorId: number;
+  createdAt: string;
+}
 
 export interface PostsData {
   posts: Post[];
@@ -9,13 +24,20 @@ export interface PostsData {
   page: number;
   pageSize: number;
 }
+
 export interface PostData {
   post: Post;
   author: Author;
 }
+
+export interface AboutStat {
+  value: number;
+  label: string;
+}
+
 export interface AboutData {
-  authors: Author[];
   description: string;
-  stats: { value: number; label: string }[];
+  authors: Author[];
+  stats: AboutStat[];
   reviewNote: string;
 }

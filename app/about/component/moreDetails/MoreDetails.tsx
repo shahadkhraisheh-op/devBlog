@@ -1,10 +1,8 @@
 import styles from "./MoreDetails.module.css";
+import type { AboutStat } from "@/app/lib/types";
 
 export interface MoreDetailsProps {
-  stats: {
-    value: number;
-    label: string;
-  }[];
+  stats: AboutStat[];
   reviewNote: string;
 }
 
