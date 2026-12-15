@@ -2,13 +2,10 @@ import type {
   Category,
   Post,
   PostsData,
-  PostData,
-} from "@/app/lib/types";
-
+  PostData,} from "@/app/lib/types";
 import { getAuthors, getAuthorById } from "./authorService";
 import { getCategories } from "./categories";
 import { apiUrl, ApiError, isRecord, request } from "./apiClinet";
-
 import type { PostCreate, PostPage, PostQuery } from "../types/post";
 
 function isCategory(value: unknown): value is Category {
@@ -52,17 +49,14 @@ function requirePost(data: unknown, message: string): Post {
   if (!isPost(data)) {
     throw new ApiError(message, 502);
   }
-
   return data;
 }
 
-// GET all posts with filtering and pagination
 export async function getPosts(
   query: PostQuery = {},
   signal?: AbortSignal,
 ): Promise<PostPage> {
   const params = new URLSearchParams();
-
   const page =
     typeof query.page === "number" &&
     Number.isSafeInteger(query.page) &&
@@ -106,7 +100,6 @@ export async function getPosts(
   return data;
 }
 
-// GET post by ID
 export async function getPostById(
   id: number,
   signal?: AbortSignal,
@@ -119,8 +112,6 @@ export async function getPostById(
 
   return requirePost(data, "Invalid post response from API.");
 }
-
-// GET posts by category
 export async function getPostsByCategory(
   category: string,
   page: number = 1,
