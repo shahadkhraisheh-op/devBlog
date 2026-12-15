@@ -1,28 +1,41 @@
-import type { Author } from "@/app/lib/mock-data";
-import { ApiError, request } from "./apiClinet";
+import type { Author } from "@/app/lib/types";
+import { apiUrl, ApiError, isRecord, request } from "./apiClinet";
 
-const ApiUrl = process.env.NEXT_PUBLIC_API_URL;
+export function isAuthor(value: unknown): value is Author {
+  return (
+    isRecord(value) &&
+    typeof value.id === "number" &&
+    Number.isSafeInteger(value.id) &&
+    typeof value.name === "string" &&
+    typeof value.role === "string"
+  );
+}
 
 export async function getAuthors(signal?: AbortSignal): Promise<Author[]> {
-  const response = await fetch(`${ApiUrl}/authors`, {
+  const data = await request(apiUrl("/authors"), "Failed to fetch authors", {
     signal,
   });
 
-  if (!response.ok) {
-    throw new ApiError("Failed to fetch authors", response.status);
+  if (!Array.isArray(data) || !data.every(isAuthor)) {
+    throw new ApiError("Invalid authors response from API.", 502);
   }
 
-  return response.json();
+  return data;
 }
+
 export async function getAuthorById(
   id: number,
   signal?: AbortSignal,
 ): Promise<Author> {
-  const response = await fetch(`${ApiUrl}/authors/${id}`, { signal });
+  const data = await request(
+    apiUrl(`/authors/${id}`),
+    "Failed to fetch author",
+    { signal },
+  );
 
-  if (!response.ok) {
-    throw new ApiError("Failed to fetch author", response.status);
+  if (!isAuthor(data)) {
+    throw new ApiError("Invalid author response from API.", 502);
   }
 
-  return response.json();
+  return data;
 }

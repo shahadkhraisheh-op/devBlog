@@ -22,7 +22,16 @@ export default function Filters({
   onClear,
 }: Props) {
   const [searchText, setSearchText] = useState(q);
-  useEffect(() => setSearchText(q), [q]);
+
+  useEffect(() => {
+    if (searchText === q) {
+      return;
+    }
+
+    const timeoutId = setTimeout(() => onChange("q", searchText), 300);
+    return () => clearTimeout(timeoutId);
+  }, [onChange, q, searchText]);
+
   return (
     <div className={styles.filters}>
       <label className={styles.search}>
@@ -40,10 +49,7 @@ export default function Filters({
           aria-label="Search posts by title"
           placeholder="Search posts by title..."
           value={searchText}
-          onChange={(e) => {
-            setSearchText(e.target.value);
-            onChange("q", e.target.value);
-          }}
+          onChange={(e) => setSearchText(e.target.value)}
         />
       </label>
       <select

@@ -1,4 +1,4 @@
-import type { Post, Category } from "@/app/lib/mock-data";
+import type { Post, Category } from "@/app/lib/types";
 
 export interface PostCreate {
   title: string;
@@ -16,9 +16,9 @@ export interface PostPage {
 }
 
 export interface PostQuery {
-  page?: number;
-  pageSize?: number;
   search?: string;
   category?: string;
   author?: string;
+  page?: number;
+  pageSize?: number;
 }
