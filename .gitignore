@@ -39,10 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Ignore all files
-*
-!.gitignore
-!app/
-!app/lib/
-!app/lib/post-cover.ts
