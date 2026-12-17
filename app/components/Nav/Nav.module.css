@@ -10,3 +10,21 @@
   .header { height: 52px; }
   .navLinks a { padding: 6px 10px; }
 }
+.userName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #dc2626;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.logout:hover {
+  background-color: #b91c1c;
+}
