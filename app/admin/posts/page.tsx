@@ -1,11 +1,7 @@
 import Link from "next/link";
-
 import { requireUser, serverFetch } from "@/app/lib/server-api";
-
 import type { PostPage } from "@/app/lib/admin-posts";
-
 import DeletePostButton from "@/app/components/admin/DeletePostButton";
-
 import styles from "./Posts.module.css";
 
 interface ManagePostsProps {
@@ -16,11 +12,8 @@ interface ManagePostsProps {
 
 export default async function ManagePosts({ searchParams }: ManagePostsProps) {
   await requireUser("admin");
-
   const query = await searchParams;
-
   const requestedPage = Number(query.page ?? 1);
-
   const page =
     Number.isSafeInteger(requestedPage) &&
     requestedPage > 0 &&
@@ -29,17 +22,13 @@ export default async function ManagePosts({ searchParams }: ManagePostsProps) {
       : 1;
 
   const pageSize = 6;
-
   const response = await serverFetch(
     `/posts?page=${page}&page_size=${pageSize}`,
   );
-
   if (!response.ok) {
     throw new Error("Failed to load posts");
   }
-
   const data: PostPage = await response.json();
-
   const totalPages = Math.max(1, Math.ceil(data.total / data.page_size));
 
   return (

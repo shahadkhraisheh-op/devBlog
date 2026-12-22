@@ -1,5 +1,7 @@
+import { Role } from './app/lib/auth-types';
 import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
+
 export async function proxy(request: NextRequest) {
   const token = request.cookies.get("access_token")?.value;
   if (!token) {
@@ -20,7 +22,7 @@ export async function proxy(request: NextRequest) {
         requiredClaims: ["sub", "iat", "exp"],
       },
     );
-    if (payload.role !== "admin" && payload.role !== "user") {
+    if (payload.role !== "admin" && payload.role !== "user" && payload.role!=="author") {
       throw new Error("Invalid role");
     }
     return NextResponse.next();

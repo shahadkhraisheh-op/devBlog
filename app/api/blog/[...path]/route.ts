@@ -8,7 +8,6 @@ export async function GET(
   },
 ) {
   const { path } = await context.params;
-
   const endpoint = "/" + path.join("/");
 
   const allowed =

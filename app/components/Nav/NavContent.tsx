@@ -12,9 +12,8 @@ interface NavProps {
 
 export default function NavContent({ user }: NavProps) {
   const path = usePathname();
-
   const isAdmin = user?.role === "admin";
-
+  const isAuthor=user?.role==="author";
   const createActive = path === "/posts/create";
 
   const postsActive =
@@ -24,7 +23,6 @@ export default function NavContent({ user }: NavProps) {
   const authorsActive = path === "/authors";
   const adminActive = path === "/admin";
   const usersActive = path === "/admin/users";
-
   return (
     <header className={styles.header}>
       <Link href="/" className={styles.logo}>
@@ -72,7 +70,7 @@ export default function NavContent({ user }: NavProps) {
               Authors
             </Link>
 
-            {isAdmin && (
+            {(isAdmin || isAuthor) && (
               <>
                 <Link
                   href="/posts/create"
@@ -81,6 +79,20 @@ export default function NavContent({ user }: NavProps) {
                   Create Post
                 </Link>
 
+                <Link
+                  href="/admin/posts"
+                  className={
+                    path.startsWith("/admin/posts") ? styles.active : ""
+                  }
+                >
+                  Manage Posts
+                </Link>
+              </>
+            )}
+
+
+            {isAdmin && (
+              <>
                 <Link
                   href="/admin"
                   className={adminActive ? styles.active : ""}
@@ -93,14 +105,6 @@ export default function NavContent({ user }: NavProps) {
                   className={usersActive ? styles.active : ""}
                 >
                   Users
-                </Link>
-                <Link
-                  href="/admin/posts"
-                  className={
-                    path.startsWith("/admin/posts") ? styles.active : ""
-                  }
-                >
-                  Manage Posts
                 </Link>
               </>
             )}

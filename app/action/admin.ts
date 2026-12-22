@@ -1,5 +1,4 @@
 "use server";
-
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
@@ -10,6 +9,11 @@ import {
 
 import type { FormState } from "@/app/lib/auth-types";
 
+const ROLES = ["user", "admin", "author"];
+
+const isValidId = (n: number) =>
+  Number.isSafeInteger(n) && n > 0 && n <= 2147483647;
+
 export async function manageUser(
   _previousState: FormState,
   formData: FormData,
@@ -17,67 +21,57 @@ export async function manageUser(
   await requireUser("admin");
 
   const userId = Number(formData.get("userId"));
-  const operation = formData.get("operation");
-  const role = formData.get("role");
+  const operation = String(formData.get("operation") ?? "");
+  const role = String(formData.get("role") ?? "");
 
-  if (!Number.isSafeInteger(userId) || userId <= 0 || userId > 2147483647) {
+  if (!isValidId(userId)) {
     return { error: "Invalid user ID" };
   }
 
-  let response: Response;
+  let path: string;
+  let init: RequestInit;
+
+  switch (operation) {
+    case "approve":
+      if (!ROLES.includes(role)) {
+        return { error: "Invalid role" };
+      }
+      path = `/admin/users/${userId}/approve`;
+      init = { method: "PATCH", body: JSON.stringify({ role }) };
+      break;
+
+    case "reject":
+      path = `/admin/users/${userId}/reject`;
+      init = { method: "PATCH" };
+      break;
+
+    case "delete":
+      path = `/admin/users/${userId}`;
+      init = { method: "DELETE" };
+      break;
+
+    default:
+      return { error: "Unknown operation" };
+  }
+
+  let response;
 
   try {
-    switch (operation) {
-      case "approve":
-        if (role !== "admin" && role !== "user") {
-          return { error: "Invalid role" };
-        }
-
-        response = await serverFetch(`/admin/users/${userId}/approve`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ role }),
-        });
-
-        break;
-
-      case "reject":
-        response = await serverFetch(`/admin/users/${userId}/reject`, {
-          method: "PATCH",
-        });
-
-        break;
-
-      case "delete":
-        response = await serverFetch(`/admin/users/${userId}`, {
-          method: "DELETE",
-        });
-
-        break;
-
-      default:
-        return { error: "Invalid operation" };
-    }
+    response = await serverFetch(path, init);
   } catch {
-    return {
-      error: "Cannot connect to the backend",
-    };
+    return { error: "Cannot connect to the backend" };
   }
 
   if (!response.ok) {
     return {
-      error: await getErrorMessage(response, "Operation failed"),
+      error: await getErrorMessage(response, `Failed to ${operation} user`),
     };
   }
 
   revalidatePath("/admin/users");
-
-  return {
-    message: "Operation completed successfully",
-  };
+  return { message: "Operation completed successfully" };
 }
+
 export async function savePost(
   _previousState: FormState,
   formData: FormData,
@@ -85,31 +79,22 @@ export async function savePost(
   await requireUser("admin");
 
   const rawPostId = formData.get("postId");
-
   const postId = rawPostId ? Number(rawPostId) : null;
-
   const authorId = Number(formData.get("authorId"));
-
   const title = String(formData.get("title") ?? "").trim();
-
   const body = String(formData.get("body") ?? "").trim();
-
   const category = String(formData.get("category") ?? "");
-
   const coverImage = String(formData.get("coverImage") ?? "").trim();
-
   if (!title || !body || !category) {
     return {
       error: "Please fill in all required fields",
     };
   }
-
   if (title.length > 120) {
     return {
       error: "Title cannot exceed 120 characters",
     };
   }
-
   if (
     !Number.isSafeInteger(authorId) ||
     authorId <= 0 ||
@@ -117,7 +102,6 @@ export async function savePost(
   ) {
     return { error: "Invalid author" };
   }
-
   if (
     postId !== null &&
     (!Number.isSafeInteger(postId) || postId <= 0 || postId > 2147483647)
@@ -159,7 +143,6 @@ export async function savePost(
       error: await getErrorMessage(response, "Failed to save post"),
     };
   }
-
   revalidatePath("/posts");
   revalidatePath("/admin/posts");
   revalidatePath("/authors");

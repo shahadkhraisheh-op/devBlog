@@ -1,9 +1,9 @@
 "use server";
-
 import { redirect } from "next/navigation";
 import { createSession, deleteSession } from "@/app/lib/session";
 import { getErrorMessage } from "@/app/lib/server-api";
 import type { FormState, LoginResponse } from "@/app/lib/auth-types";
+
 const API_URL = process.env.API_URL!;
 
 export async function login(
@@ -11,11 +11,8 @@ export async function login(
   formData: FormData,
 ): Promise<FormState> {
   const email = String(formData.get("email") ?? "");
-
   const password = String(formData.get("password") ?? "");
-
   let response: Response;
-
   try {
     response = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
@@ -50,11 +47,8 @@ export async function signup(
   formData: FormData,
 ): Promise<FormState> {
   const name = String(formData.get("name") ?? "");
-
   const email = String(formData.get("email") ?? "");
-
   const password = String(formData.get("password") ?? "");
-
   const confirmPassword = String(formData.get("confirmPassword") ?? "");
 
   if (password !== confirmPassword) {

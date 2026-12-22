@@ -29,6 +29,7 @@ export default function UserControls({
             <select name="role" defaultValue="user" aria-label="Select role">
               <option value="user">User</option>
               <option value="admin">Admin</option>
+              <option value="author">Author</option>
             </select>
 
             <button type="submit" disabled={pending}>

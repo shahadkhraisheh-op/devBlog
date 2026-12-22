@@ -1,0 +1,40 @@
+services:
+  ui:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: /api/blog
+
+    image: devblog-ui:1.0
+    container_name: devblog-ui
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    environment:
+      API_URL: http://api:8000
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY}
+
+    user: "1000:1000"
+
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - "no-new-privileges:true"
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+      - /app/.next/cache:rw,noexec,nosuid,nodev,size=128m,uid=1000,gid=1000,mode=0700
+
+    networks:
+      - web
+
+    restart: unless-stopped
+
+networks:
+  web:
+    external: true
+    name: devblog-web

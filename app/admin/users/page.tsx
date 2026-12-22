@@ -1,26 +1,17 @@
 import { requireUser, serverFetch } from "@/app/lib/server-api";
-
 import type { User } from "@/app/lib/auth-types";
-
 import UserControls from "@/app/components/admin/UserControl";
-
 import styles from "./Users.module.css";
 
 export default async function UsersPage() {
   const admin = await requireUser("admin");
-
   const response = await serverFetch("/admin/users");
-
   if (!response.ok) {
     throw new Error("Failed to load users");
   }
-
   const users: User[] = await response.json();
-
   const pendingUsers = users.filter((user) => user.status === "pending");
-
   const approvedUsers = users.filter((user) => user.status === "approved");
-
   const rejectedUsers = users.filter((user) => user.status === "rejected");
 
   return (
